@@ -1,0 +1,55 @@
+# RAGE
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+.Python
+venv/
+.venv/
+backend/venv/
+mitm/venv/
+*.egg-info/
+dist/
+build/
+
+# Database
+*.db
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+backend/.pytest_cache/
+
+# Node
+node_modules/
+**/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ML Models (large files)
+*.pkl
+*.joblib
+*.onnx
+backend/ai/models/*.pkl
+
+

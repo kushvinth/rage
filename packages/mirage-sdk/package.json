@@ -1,0 +1,30 @@
+{
+    "name": "@rage/guard-sdk",
+    "version": "1.0.0",
+    "description": "rageGuard SDK - Fraud Prevention Layer for UPI Applications",
+    "main": "src/index.js",
+    "module": "src/index.js",
+    "type": "module",
+    "exports": {
+        ".": {
+            "import": "./src/index.js",
+            "require": "./src/index.js"
+        }
+    },
+    "scripts": {
+        "build": "echo 'SDK is source-only for now'",
+        "test": "echo 'No tests yet'"
+    },
+    "keywords": [
+        "upi",
+        "fraud-detection",
+        "mitm-protection",
+        "phantom-transactions",
+        "security"
+    ],
+    "author": "rage Team",
+    "license": "MIT",
+    "peerDependencies": {
+        "react": ">=18.0.0"
+    }
+}

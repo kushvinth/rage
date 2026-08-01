@@ -1,0 +1,41 @@
+@import './styles/gpay-theme.css';
+@import './styles/animations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#root {
+    min-height: 100vh;
+    background-color: #FFFFFF;
+}
+
+/* GPay Container - Center content with max width */
+.gpay-container {
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+}
+
+@media (min-width: 768px) {
+    .gpay-container {
+        max-width: 768px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gpay-container {
+        max-width: 1200px;
+    }
+}
+
+/* Custom Utilities */
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .touch-manipulation {
+        touch-action: manipulation;
+    }
+}

@@ -1,0 +1,70 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=rage
+      - POSTGRES_PASSWORD=rage_password
+      - POSTGRES_DB=rage_db
+    ports:
+      - "5433:5432"
+
+  rage-core:
+    build: ./services/rage-core
+    command: uvicorn main:app --host 0.0.0.0 --port 8001 --reload
+    volumes:
+      - ./services/rage-core:/app
+    ports:
+      - "8001:8001"
+    environment:
+      - DATABASE_URL=postgresql://rage:rage_password@db/rage_db
+      - SECRET_KEY=rage-super-secret-key-change-in-prod
+    depends_on:
+      - db
+
+  bank-api:
+    build: ./services/bank-api
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./services/bank-api:/app
+    ports:
+      - "8011:8000"
+    environment:
+      - DATABASE_URL=postgresql://rage:rage_password@db/rage_db
+      - SECRET_KEY=rage-super-secret-key-change-in-prod
+    depends_on:
+      - db
+      - rage-core
+
+  frontend:
+    build: ./payapp
+    ports:
+      - "5173:3000"
+    volumes:
+      - ./payapp:/app
+      - /app/node_modules
+      - ./packages:/packages
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      - bank-api
+
+  # PostgreSQL Admin Interface
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@rage.com
+      - PGADMIN_DEFAULT_PASSWORD=admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  postgres_data:
+  pgadmin_data:
